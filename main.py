@@ -1,22 +1,15 @@
-import glob
-import os
-
-
-def sum_even_squares(n):
-    m = n // 2
-    return 4 * m * (m + 1) * (2 * m + 1) // 6
+import glob, os
 
 
 def main():
     os.makedirs('/output', exist_ok=True)
     for path in glob.glob('/input/*.in'):
         with open(path) as f:
-            n = int(f.read().strip())
-        m = n // 2
-        result = 4 * m * (m + 1) * (2 * m + 1) // 6
+            tokens = f.read().split()
+        total = sum(int(t) ** 2 for t in tokens if int(t) % 2 == 0)
         out = os.path.join('/output', os.path.splitext(os.path.basename(path))[0] + '.out')
         with open(out, 'w') as f:
-            f.write(str(result) + '\n')
+            f.write(str(total) + '\n')
 
 
 if __name__ == '__main__':
